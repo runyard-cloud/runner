@@ -5,7 +5,7 @@
 ARG CORE_COMMIT=a11eb9d47e904d8753853ed5a473628841046f15
 
 # node:22-slim, pinned by digest (bump deliberately)
-FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build
+FROM mirror.gcr.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build
 ARG CORE_COMMIT
 WORKDIR /src
 ADD https://github.com/crawlee-cloud/crawlee-cloud.git#${CORE_COMMIT} /src
@@ -14,7 +14,7 @@ RUN npm ci --ignore-scripts --workspace=@crawlee-cloud/runner-protocol --workspa
   && npm run build --workspace=@crawlee-cloud/runner-v2 \
   && npm prune --omit=dev --workspace=@crawlee-cloud/runner-v2 --include-workspace-root=false
 
-FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+FROM mirror.gcr.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
 ARG CORE_COMMIT
 ENV NODE_ENV=production RUNNER_DATA_DIR=/data
 WORKDIR /app
