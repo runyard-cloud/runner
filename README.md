@@ -16,6 +16,7 @@ Create an enroll token in the dashboard (**Runners → Enroll a runner**), then 
 ```sh
 docker run -d --name runyard-runner --restart unless-stopped \
   -v /var/run/docker.sock:/var/run/docker.sock \
+  --group-add "$(stat -c %g /var/run/docker.sock)" \
   -v runyard-data:/data \
   -e RUNYARD_ENROLL_TOKEN=<token from the dashboard> \
   -e RUNYARD_ALLOWED_IMAGES=ghcr.io/<your-org>/* \
@@ -33,6 +34,10 @@ Start as many runners as you like, on one machine or many: runs are spread acros
 | `RUNYARD_ALLOWED_IMAGES` | Comma-separated image patterns this machine may run, such as `ghcr.io/acme/*`. The machine decides, not the server. |
 | `RUNYARD_RUNNER_NAME` | Name shown in the dashboard. Defaults to the host name. |
 | `RUNYARD_MEMORY_MB` | Memory in MB the runner offers for runs. Defaults to the machine's total memory. |
+| `RUNYARD_SLOTS` | Runs this machine executes at once. Defaults to 0: the runner enrolls and stays online but takes no runs. Above 0 it needs the Docker socket mounted and writable (`--group-add`, above). |
+| `RUNYARD_CPUS` | CPUs shared among runs. Defaults to the machine's CPUs. |
+| `RUNYARD_PIDS_LIMIT` | Process limit for each Actor container. Defaults to 1024. |
+| `RUNYARD_PULL_TIMEOUT_SECS` | The longest one image pull may take, in seconds. Defaults to 1800. |
 | `RUNYARD_DATA_DIR` | Where keys are kept. Defaults to `/data`. |
 | `RUNYARD_API_URL` | Only for testing against another Runyard environment. |
 
