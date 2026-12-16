@@ -2,7 +2,7 @@
 # commit, with Runyard's defaults and the documented RUNYARD_* settings (entrypoint.sh).
 # Published by .github/workflows/publish.yml as ghcr.io/runyard-cloud/runner. Build locally:
 #   docker build -t runyard-runner .
-ARG CORE_COMMIT=c61c54e2133daff27dab46eae1e1e7eb5a458ba7
+ARG CORE_COMMIT=a11eb9d47e904d8753853ed5a473628841046f15
 
 # node:22-slim, pinned by digest (bump deliberately)
 FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build

@@ -3,7 +3,7 @@
 # Runyard's. A RUNNER_* value set directly wins.
 set -eu
 export RUNNER_API_URL="${RUNNER_API_URL:-${RUNYARD_API_URL:-https://api.runyard.cloud}}"
-for name in ENROLL_TOKEN ALLOWED_IMAGES DATA_DIR MEMORY_MB SLOTS CPUS PIDS_LIMIT PULL_TIMEOUT_SECS DOCKER_SOCKET; do
+for name in ENROLL_TOKEN ALLOWED_IMAGES DATA_DIR MEMORY_MB SLOTS CPUS PIDS_LIMIT PULL_TIMEOUT_SECS DOCKER_SOCKET SELF_CONTAINER; do
   eval "runner=\${RUNNER_$name:-}; runyard=\${RUNYARD_$name:-}"
   if [ -z "$runner" ] && [ -n "$runyard" ]; then export "RUNNER_$name=$runyard"; fi
 done

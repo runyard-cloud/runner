@@ -39,7 +39,23 @@ Start as many runners as you like, on one machine or many: runs are spread acros
 | `RUNYARD_PIDS_LIMIT` | Process limit for each Actor container. Defaults to 1024. |
 | `RUNYARD_PULL_TIMEOUT_SECS` | The longest one image pull may take, in seconds. Defaults to 1800. |
 | `RUNYARD_DATA_DIR` | Where keys are kept. Defaults to `/data`. |
+| `RUNYARD_SELF_CONTAINER` | This runner's own container name or id, for the proxy gateway. Detected on its own; set it only if detection fails. |
 | `RUNYARD_API_URL` | Only for testing against another Runyard environment. |
+
+## Proxies
+
+Actors that call `Actor.createProxyConfiguration()` get a proxy from the runner itself: each run has its own small
+gateway, reachable only from that run's container. By default traffic leaves from this machine's own IP. To send it
+through your own proxies, add them under **Settings → Proxy** in the dashboard (needs runner 1.7.0 or later).
+
+The gateway refuses private, loopback and cloud-metadata addresses, and this machine's own addresses.
+
+Each proxied run uses one Docker network. A default Docker daemon has room for about 31, so with many slots give it
+more address space in `/etc/docker/daemon.json`, then restart Docker:
+
+```json
+{ "default-address-pools": [{ "base": "10.200.0.0/16", "size": 28 }] }
+```
 
 ## Actor images
 
