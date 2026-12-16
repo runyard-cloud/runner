@@ -1,21 +1,49 @@
-MIT License
+Runyard Runner License
 
-Copyright (c) 2026 Runyard
+Copyright (c) 2026 FetchBrain LLC. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license covers the files in this repository (the Dockerfile, the entrypoint
+script, the documentation) and the "Runyard runner" container images built from
+them and published under ghcr.io/runyard-cloud/runner (together, the "Software").
+Third-party components inside the images keep their own licenses; see NOTICE.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Grant. If you hold a Runyard account, FetchBrain LLC grants you a
+   non-exclusive, non-transferable, revocable license to download, install and
+   run the Software on machines you control, solely to execute workloads for
+   your own Runyard account (or for Runyard accounts you administer as an
+   agency), for as long as your account is in good standing.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Restrictions. You may not, and may not let others:
+   (a) use the Software with any service other than Runyard;
+   (b) redistribute, sell, rent, sublicense or host the Software, or offer it
+       as part of a hosted or managed service for third parties;
+   (c) modify the Software or create derivative images, except changes to
+       configuration through the documented environment variables;
+   (d) remove or alter any notice in the Software;
+   (e) circumvent any limit, metering or security measure of the Software or
+       of the Runyard service.
+
+3. Open-source components. Nothing in this license limits your rights under
+   the licenses of the open-source components listed in NOTICE, including the
+   MIT-licensed Crawlee Cloud runner, which you may obtain, use and modify
+   separately under its own terms.
+
+4. Termination. This license ends automatically if you breach it or your
+   Runyard account is closed. On termination you must stop running the
+   Software and delete your copies.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+6. Limitation of liability. TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT
+   SHALL FETCHBRAIN LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+7. Other terms. Your use of the Runyard service is also governed by the Runyard
+   Terms of Service. Versions of this repository and images published before
+   this license was adopted (1.7.0 and earlier) remain available under the MIT
+   license they were published with.
+
+For other licensing, contact support@runyard.cloud.

@@ -24,6 +24,8 @@ COPY --from=build /src/packages/runner-protocol/dist ./node_modules/@crawlee-clo
 COPY --from=build /src/packages/runner-v2/package.json ./
 COPY --from=build /src/packages/runner-v2/dist ./dist
 COPY entrypoint.sh /usr/local/bin/runyard-runner
+COPY LICENSE NOTICE /app/licenses/
+COPY --from=build /src/LICENSE /app/licenses/crawlee-cloud-LICENSE
 # runs as the image's unprivileged node user; /data is created owned by it so a fresh named volume inherits that
 RUN mkdir -p /data && chown node:node /data
 USER node
@@ -32,5 +34,5 @@ LABEL org.opencontainers.image.title="Runyard runner" \
       org.opencontainers.image.description="Runs Runyard Actors on your own machines." \
       org.opencontainers.image.source="https://github.com/runyard-cloud/runner" \
       org.opencontainers.image.revision="${CORE_COMMIT}" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="LicenseRef-Runyard-Runner AND MIT"
 ENTRYPOINT ["/usr/local/bin/runyard-runner"]

@@ -1,0 +1,13 @@
+Runyard runner: third-party notices
+
+The Runyard runner images contain the following open-source software, which is
+licensed to you under its own terms, not under the Runyard Runner License:
+
+- Crawlee Cloud runner (packages/runner-v2 and packages/runner-protocol),
+  https://github.com/crawlee-cloud/crawlee-cloud, MIT License,
+  Copyright (c) 2025 Crawlee Cloud. Its license text is in the image at
+  /app/licenses/crawlee-cloud-LICENSE.
+- Node.js (https://nodejs.org) and the official node container base image,
+  under their respective licenses.
+- npm packages installed under /app/node_modules, each under the license in
+  its own package directory.

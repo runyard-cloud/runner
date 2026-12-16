@@ -74,4 +74,6 @@ linux/amd64 and linux/arm64.
 
 ## License
 
-MIT
+The runner image and this repository are licensed under the [Runyard Runner License](LICENSE): free to run with your Runyard account, not for redistribution or use with other services. Versions 1.7.0 and earlier were published under MIT and stay MIT.
+
+Open-source parts of the image, including the MIT-licensed [Crawlee Cloud runner](https://github.com/crawlee-cloud/crawlee-cloud), keep their own licenses: see [NOTICE](NOTICE).
