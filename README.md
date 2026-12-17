@@ -48,6 +48,11 @@ Actors that call `Actor.createProxyConfiguration()` get a proxy from the runner 
 gateway, reachable only from that run's container. By default traffic leaves from this machine's own IP. To send it
 through your own proxies, add them under **Settings → Proxy** in the dashboard (needs runner 1.7.0 or later).
 
+Actors that use Apify Proxy (`useApifyProxy: true`) work unchanged once you choose **Apify Proxy** in the same place
+and paste your Apify Proxy password (Apify Console → Proxy, not your API token); needs runner 1.8.0 or later. The
+password stays on this machine's runner and is sent only to Apify; the Actor's container never sees it. Apify bills
+that proxy usage to your Apify account.
+
 The gateway refuses private, loopback and cloud-metadata addresses, and this machine's own addresses.
 
 Each proxied run uses one Docker network. A default Docker daemon has room for about 31, so with many slots give it
