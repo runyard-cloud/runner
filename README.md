@@ -33,6 +33,7 @@ Start as many runners as you like, on one machine or many: runs are spread acros
 | `RUNYARD_ENROLL_TOKEN` | One-time token from the dashboard. Only needed the first time. |
 | `RUNYARD_ALLOWED_IMAGES` | Comma-separated image patterns this machine may run, such as `ghcr.io/acme/*`. The machine decides, not the server. |
 | `RUNYARD_RUNNER_NAME` | Name shown in the dashboard. Defaults to the host name. |
+| `RUNYARD_MACHINE_ID` | Id of this machine, 1 to 128 characters from `A-Z a-z 0-9 . _ : -`; any other value stops the runner at start. Needed only if the enroll token is tied to one machine. Sent only at enrollment, so setting or changing it later has no effect. Needs runner 1.9.0 or later. |
 | `RUNYARD_MEMORY_MB` | Memory in MB the runner offers for runs. Defaults to the machine's total memory. |
 | `RUNYARD_SLOTS` | Runs this machine executes at once. Defaults to 0: the runner enrolls and stays online but takes no runs. Above 0 it needs the Docker socket mounted and writable (`--group-add`, above). |
 | `RUNYARD_CPUS` | CPUs shared among runs. Defaults to the machine's CPUs. |
